@@ -1,5 +1,5 @@
-import { $$ } from '@wdio/globals';
-import { byA11y, byId, uiResourceId } from '../support/selectors.js';
+﻿import { $, $$ } from '@wdio/globals';
+import { byA11y, byId, byXPath, scrollIntoView, uiResourceId, APP_PACKAGE } from '../support/selectors.js';
 import { BaseScreen } from './BaseScreen.js';
 
 /** Product grid; the app's start screen. */
@@ -25,9 +25,14 @@ class CatalogScreen extends BaseScreen {
   }
 
   async openProduct(name: string): Promise<void> {
-    await this.scrollAndTap(`${uiResourceId('titleTV')}.text("${name}")`);
+    // The title text is not clickable; the product image in the same card opens the details.
+    await $(scrollIntoView(`${uiResourceId('titleTV')}.text("${name}")`)).waitForDisplayed();
+    await this.tap(productImageOf(name));
   }
 }
+
+const productImageOf = (name: string) =>
+  byXPath(`//*[@resource-id='${APP_PACKAGE}:id/titleTV' and @text='${name}']/preceding-sibling::*[@resource-id='${APP_PACKAGE}:id/productIV']`);
 
 /** Parses the app's price format, e.g. "$ 29.99". */
 export function parsePrice(label: string): number {
@@ -39,3 +44,4 @@ export function parsePrice(label: string): number {
 }
 
 export const catalogScreen = new CatalogScreen();
+

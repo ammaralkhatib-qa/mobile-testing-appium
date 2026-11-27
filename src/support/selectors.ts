@@ -44,3 +44,5 @@ export const scrollIntoView = (target: string) =>
 export const uiDescription = (contentDesc: string) => `new UiSelector().description("${contentDesc}")`;
 export const uiResourceId = (resourceId: string) =>
   `new UiSelector().resourceId("${APP_PACKAGE}:id/${resourceId}")`;
+
+export const byXPath = (expression: string) => expression;
