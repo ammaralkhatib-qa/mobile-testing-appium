@@ -1,0 +1,42 @@
+{
+  "name": "mobile-testing-appium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android test automation for Sauce Labs' My Demo App with WebdriverIO, Appium 2 (UiAutomator2), TypeScript and Mocha.",
+  "license": "MIT",
+  "author": "Ammar Alkhatib",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "app:download": "node scripts/download-app.mjs",
+    "test": "wdio run wdio.conf.ts",
+    "test:known-issues": "wdio run wdio.conf.ts --suite knownIssues",
+    "test:ci": "node scripts/run-ci-tests.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint",
+    "appium:drivers": "appium driver list --installed"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.19.1",
+    "@wdio/appium-service": "9.33.1",
+    "@wdio/cli": "9.33.1",
+    "@wdio/globals": "9.33.1",
+    "@wdio/junit-reporter": "9.33.1",
+    "@wdio/local-runner": "9.33.1",
+    "@wdio/mocha-framework": "9.33.1",
+    "@wdio/spec-reporter": "9.33.1",
+    "appium": "2.19.0",
+    "appium-uiautomator2-driver": "4.2.9",
+    "eslint": "9.39.1",
+    "expect-webdriverio": "7.0.1",
+    "globals": "16.5.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.47.0",
+    "webdriverio": "9.33.1"
+  }
+}
