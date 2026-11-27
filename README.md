@@ -1,6 +1,6 @@
 # Mobile Testing with Appium (Android)
 
-[![Android tests](https://github.com/3mmario/mobile-testing-appium/actions/workflows/android.yml/badge.svg)](https://github.com/3mmario/mobile-testing-appium/actions/workflows/android.yml)
+[![Android tests](https://github.com/ammaralkhatib-qa/mobile-testing-appium/actions/workflows/android.yml/badge.svg)](https://github.com/ammaralkhatib-qa/mobile-testing-appium/actions/workflows/android.yml)
 
 These are automated end-to-end tests for an Android app. They use **WebdriverIO, Appium 2 (UiAutomator2), TypeScript and Mocha**. The app under test is [My Demo App](https://github.com/saucelabs/my-demo-app-android), a public demo shop that Sauce Labs built for test practice. The tests run on an Android emulator in GitHub Actions on every push.
 
