@@ -1,4 +1,4 @@
-import { expect } from '@wdio/globals';
+﻿import { expect } from '@wdio/globals';
 import { header } from '../../src/components/Header.js';
 import { products } from '../../src/data/products.js';
 import { cartScreen } from '../../src/screens/CartScreen.js';
@@ -47,7 +47,7 @@ describe('Cart', () => {
   });
 
   it('shows the empty-cart state after the last item is removed', async () => {
-    await addProduct(products.bikeLight.name);
+    await addProduct(products.backpack.name);
     await header.waitForCartCount(1);
     await header.openCart();
     await cartScreen.waitForScreen();
@@ -59,3 +59,4 @@ describe('Cart', () => {
     await header.waitForCartCount(0);
   });
 });
+

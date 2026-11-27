@@ -1,8 +1,4 @@
-/**
- * Catalog facts used as test oracles (app version pinned in app.config.json).
- * The Bolt T-Shirt is deliberately not used in quantity tests: the app has a planted
- * bug on it (see tests/known-issues and docs/BUG_REPORTS.md).
- */
+﻿/**`n * Catalog facts used as test oracles (app version pinned in app.config.json).`n * Only the backpack is opened in functional tests: tapping Bike Light or Bolt T-Shirt crashes the`n * app in 2.2.0 (see tests/known-issues and docs/BUG_REPORTS.md).`n */
 export const products = {
   backpack: { name: 'Sauce Labs Backpack', price: 29.99 },
   bikeLight: { name: 'Sauce Labs Bike Light', price: 9.99 },
@@ -20,3 +16,4 @@ export const firstProductBySort = {
   priceAsc: 'Sauce Labs Onesie',
   priceDesc: 'Sauce Labs Fleece Jacket',
 } as const;
+

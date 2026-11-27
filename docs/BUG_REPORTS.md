@@ -1,27 +1,28 @@
 # Bug reports: My Demo App (Android) 2.2.0
 
-**How these were found:** I reviewed the app's public source code (tag `2.2.0`, the same build the tests install) while I was writing the locators. Each bug has a test in `tests/known-issues/` that checks the **correct** behaviour. CI runs those tests in a separate step that cannot fail the build, so each pipeline run confirms or rejects every report on a real emulator.
+**How these were found:** I read the app's public source (tag `2.2.0`) while writing the locators, then ran the tests on a CI emulator and checked every suspicion against the real UI and logcat. Each bug has a test in `tests/known-issues/` that checks the **correct** behaviour. CI runs those tests in a separate step that cannot fail the build.
 
-**Status:** Found in the source. Not yet observed on a device. The first CI run's "Known-issue reproductions" summary confirms or rejects each one.
+**Status:** BUG-01 as first guessed from the source was wrong (see below); the CI emulator showed a different, more severe defect. BUG-02 and BUG-03 were confirmed on the emulator.
 
 Some of these may be bugs that Sauce Labs put in on purpose (the app is a demo app). They are still logged the way I would log them in a real project.
 
 ---
 
-## BUG-01: Adding "Sauce Labs Bolt T-Shirt" puts 10 items in the cart instead of the chosen quantity
+## BUG-01: The app crashes when opening some products from the catalog
 
 | Field | Value |
 | --- | --- |
-| Severity / Priority | High / High (wrong order quantity and price) |
-| Area | Product details → Add to cart |
+| Severity / Priority | Critical / High (the user cannot open the product, and the app closes) |
+| Area | Catalog → product details |
 | Reproduction | `tests/known-issues/known-issues.spec.ts`: BUG-01 |
 
 **Steps**
-1. Launch the app and tap **Sauce Labs Bolt T-Shirt** in the catalog.
-2. Leave the quantity at **1** and tap **Add to cart**.
+1. Launch the app (default sort, name A-Z).
+2. Scroll to **Sauce Labs Bolt T-Shirt** (or **Sauce Labs Bike Light**) and tap its picture.
 
-**Expected:** the cart badge shows **1**.
-**Actual (from the source):** `addToCart()` overrides the quantity with `number = 10` for this product, so the badge shows **10**.
+**Expected:** the product page opens.
+**Actual (CI emulator, API 31):** the app closes and the launcher is shown. Logcat: `java.lang.ArrayIndexOutOfBoundsException: length=6; index=7` (Bike Light: `index=6`) at `ProductCatalogFragment.lambda$setAdapter$0` (`ProductCatalogFragment.java:156`). The Sauce Labs Backpack opens normally.
+**Correction:** my first version of this report claimed, from reading the source, that adding the Bolt T-Shirt puts 10 items in the cart. The emulator never got that far, so that claim is **unverified** and has been removed.
 
 ---
 
@@ -38,7 +39,7 @@ Some of these may be bugs that Sauce Labs put in on purpose (the app is a demo a
 2. Enter `bod@example.com` and the password `wrong-password`, then tap **Login**.
 
 **Expected:** an "invalid credentials" message, and the user stays on the login screen.
-**Actual (from the source):** `loginWithEmail()` only checks for empty fields and the locked-out user. Any other non-empty username and password logs in.
+**Actual (confirmed on the emulator; cause from the source):** `loginWithEmail()` only checks for empty fields and the locked-out user. Any other non-empty username and password logs in.
 
 ---
 
@@ -55,10 +56,11 @@ Some of these may be bugs that Sauce Labs put in on purpose (the app is a demo a
 2. Leave the form empty and tap **To Payment**.
 
 **Expected:** under Country: "Please provide your country."
-**Actual (from the source):** the label text in `fragment_checkout_info.xml` is `"Please provide your"`.
+**Actual (confirmed on the emulator: "Please provide your"):** the label text in `fragment_checkout_info.xml` is `"Please provide your"`.
 
 ---
 
 ## Observation (not filed): the card-number error has no text
 
 In `CheckoutFragment.validate()`, an empty card number shows only the red error icon. The "Value looks invalid." text that the other payment fields show never appears. This makes the field hard to understand for screen-reader users. It needs a device check before it is filed.
+
