@@ -1,5 +1,5 @@
-import { driver } from '@wdio/globals';
-import { mkdir } from 'node:fs/promises';
+﻿import { driver } from '@wdio/globals';
+import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { catalogScreen } from '../screens/CatalogScreen.js';
 import { APP_PACKAGE } from './selectors.js';
@@ -15,7 +15,19 @@ export const SCREENSHOT_DIR = path.join(REPORT_DIR, 'screenshots');
 export async function restartApp(): Promise<void> {
   await driver.execute('mobile: terminateApp', { appId: APP_PACKAGE });
   await driver.execute('mobile: activateApp', { appId: APP_PACKAGE });
-  await catalogScreen.waitForScreen();
+  try {
+    await catalogScreen.waitForScreen();
+  } catch (error) {
+    await captureFailure('start-screen');
+    throw error;
+  }
+}
+
+/** Saves screenshot + UI hierarchy; also used when a hook fails (afterTest does not run for hooks). */
+export async function captureFailure(name: string): Promise<void> {
+  await mkdir(SCREENSHOT_DIR, { recursive: true });
+  await driver.saveScreenshot(path.join(SCREENSHOT_DIR, `FAILED--${fileSafe(name)}-${Date.now()}.png`));
+  await writeFile(path.join(SCREENSHOT_DIR, `FAILED--${fileSafe(name)}-${Date.now()}.xml`), await driver.getPageSource());
 }
 
 export const fileSafe = (text: string) => text.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 120);
@@ -25,3 +37,4 @@ export async function saveEvidence(name: string): Promise<void> {
   await mkdir(SCREENSHOT_DIR, { recursive: true });
   await driver.saveScreenshot(path.join(SCREENSHOT_DIR, `evidence--${fileSafe(name)}.png`));
 }
+
