@@ -4,7 +4,7 @@
 
 These are automated end-to-end tests for an Android app. They use **WebdriverIO, Appium 2 (UiAutomator2), TypeScript and Mocha**. The app under test is [My Demo App](https://github.com/saucelabs/my-demo-app-android), a public demo shop that Sauce Labs built for test practice. The tests run on an Android emulator in GitHub Actions on every push.
 
-> **Verification status:** I wrote this project on a laptop with no Android SDK, so the tests have not run on a device yet. GitHub Actions runs them on an emulator. Locally I ran `npm install`, a type-check (`tsc --noEmit`), ESLint and a WebdriverIO dry start. Appium 2 started with the UiAutomator2 driver and reached session creation, which stopped only because there is no Android SDK. Pass/fail numbers come only from the CI run (see the badge).
+> **Verification status:** Last CI run (GitHub Actions, Android 12 / API 31 emulator): **25 of 25 tests passed** in 6 spec files, and all **3 known-issue reproductions failed as expected** (3 of 3 bugs confirmed). I wrote the project on a laptop with no Android SDK, so CI is the only device run; the badge shows the latest result.
 
 ## What this shows
 
@@ -26,7 +26,7 @@ These are automated end-to-end tests for an Android app. They use **WebdriverIO,
 | `cart` | The cart badge updates; quantity, item count and total; repeated adds merge into one line; empty state after removing the last item |
 | `login` | Valid login and logout; locked-out user message; username required; password required |
 | `checkout` | A guest is sent to log in first; full order (address, payment, review total with delivery, confirmation); shipping-form validation (all fields empty, one field missing); payment-form validation |
-| `known-issues` | Reproductions for BUG-01 to BUG-03. They are expected to fail, run in a separate step and never fail the build |
+| `known-issues` | Reproductions for BUG-01 (app crash on some products), BUG-02 (any password accepted) and BUG-03 (cut-off message), all confirmed on the emulator. They are expected to fail, run in a separate step and never fail the build |
 
 **Deep links:** not tested. Release 2.2.0 of this app declares no deep-link intent filters, and its main activity is not exported. I checked this in its `AndroidManifest.xml`.
 

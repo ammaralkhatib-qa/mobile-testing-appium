@@ -22,6 +22,7 @@ Some of these may be bugs that Sauce Labs put in on purpose (the app is a demo a
 
 **Expected:** the product page opens.
 **Actual (CI emulator, API 31):** the app closes and the launcher is shown. Logcat: `java.lang.ArrayIndexOutOfBoundsException: length=6; index=7` (Bike Light: `index=6`) at `ProductCatalogFragment.lambda$setAdapter$0` (`ProductCatalogFragment.java:156`). The Sauce Labs Backpack opens normally.
+
 **Correction:** my first version of this report claimed, from reading the source, that adding the Bolt T-Shirt puts 10 items in the cart. The emulator never got that far, so that claim is **unverified** and has been removed.
 
 ---
